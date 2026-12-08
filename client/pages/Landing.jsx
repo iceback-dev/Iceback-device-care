@@ -183,24 +183,8 @@ export default function Landing() {
           ))}
         </div>
 
-        <div className="section">
-          <p className="eyebrow">How it works</p>
-          <h2 className="page-title">Diagnose in a four steps</h2>
-          <div className="grid grid-4" style={{ marginTop: 20 }}>
-            {STEPS.map((step, index) => (
-              <div className="card" key={step.title}>
-                <span className="badge">{`0${index + 1}`}</span>
-                <p className="card-title" style={{ marginTop: 10 }}>
-                  {step.title}
-                </p>
-                <p className="small muted" style={{ marginTop: 6 }}>
-                  {step.text}
-                </p>
-              </div>
-            ))}
-        </div>
-
         <div className="section split">
+
           <div className="card">
             <p className="eyebrow">How it works</p>
             <h2 className="section-title" style={{ marginTop: 8 }}>

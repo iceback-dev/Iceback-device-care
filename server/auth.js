@@ -29,8 +29,6 @@ export function clearSessionCookie(res) {
   res.setHeader('Set-Cookie', `${COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`);
 }
 
-const SESSION_DAYS = 30;
-
 export function createSessionToken(user, license) {
   const token = crypto.randomBytes(32).toString('hex');
   run(

@@ -5,6 +5,7 @@ import { Card, Loading, Stat } from '../components/ui';
 import LicenseAdmin from '../components/admin/LicenseAdmin';
 import PaymentAdmin from '../components/admin/PaymentAdmin';
 import TechnicianAdmin from '../components/admin/TechnicianAdmin';
+import TransferAdmin from '../components/admin/TransferAdmin';
 
 export default function Admin() {
   usePageTitle('Workshop admin');
@@ -53,6 +54,7 @@ export default function Admin() {
         <LicenseAdmin onChanged={load} />
         <PaymentAdmin onChanged={load} />
         <TechnicianAdmin onChanged={load} />
+        <TransferAdmin onChanged={load} />
       </div>
 
       <div className="section">

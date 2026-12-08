@@ -145,35 +145,6 @@ export default function LicensePage() {
     }
   };
 
-  useEffect(() => {
-    load();
-  }, []);
-
-  async function load() {
-    try {
-      const [licenseData, paymentData] = await Promise.all([api('/license'), api('/payments')]);
-      setData(licenseData);
-      setPayments(paymentData.payments);
-    } catch (err) {
-      setError(err.message);
-    }
-  }
-
-  const submit = async (event) => {
-    event.preventDefault();
-    setBusy(true);
-    setError('');
-    try {
-      await api('/payments/request', { method: 'POST', body: { plan, method, reference } });
-      setReference('');
-      await load();
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setBusy(false);
-    }
-  };
-
   if (!data) {
     return (
       <div className="container page">
@@ -196,6 +167,7 @@ export default function LicensePage() {
       </div>
 
       {error ? <div className="alert alert-error" style={{ marginBottom: 16 }}>{error}</div> : null}
+      {notice ? <div className="alert alert-ok" style={{ marginBottom: 16 }}>{notice}</div> : null}
 
       <div className="split">
         <div className="stack">
@@ -204,7 +176,7 @@ export default function LicensePage() {
         </div>
 
         <Card title="Renew or upgrade">
-          <form className="stack" onSubmit={submit}>
+          <form className="stack" onSubmit={request}>
             <Field label="Plan">
               <select className="select" value={plan} onChange={(event) => setPlan(event.target.value)}>
                 {data.plans.map((item) => (

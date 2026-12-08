@@ -14,6 +14,11 @@ const NAV = [
   { to: '/imei', label: 'IMEI' },
   { to: '/tracker', label: 'Security' },
   { to: '/marketplace', label: 'Repairs' },
+  { to: '/files', label: 'Files' },
+  { to: '/transfers', label: 'Transfers' },
+  { to: '/library', label: 'Library' },
+  { to: '/emergency', label: 'Emergency' },
+  { to: '/pin-recovery', label: 'PIN' },
   { to: '/license', label: 'License' },
   { to: '/support', label: 'Support' },
 ];
@@ -130,12 +135,17 @@ export default function Shell({ children }) {
               <Link to="/centre/windows">Laptop centre</Link>
               <Link to="/flash">Flash &amp; recovery</Link>
               <Link to="/imei">IMEI checker</Link>
+              <Link to="/files">File centre</Link>
+              <Link to="/library">Firmware &amp; drivers</Link>
+              <Link to="/emergency">Emergency triage</Link>
             </div>
             <div>
               <h4>Account</h4>
               <Link to="/license">License manager</Link>
               <Link to="/marketplace">Repair marketplace</Link>
               <Link to="/support">Support</Link>
+              <Link to="/pin-recovery">PIN recovery</Link>
+              <Link to="/backup">Backup &amp; restore</Link>
               <Link to="/activate">Enter license key</Link>
             </div>
           </div>

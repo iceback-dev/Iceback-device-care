@@ -1,13 +1,21 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
+  Archive,
   ArrowRight,
+  ArrowUpDown,
   Bot,
+  FolderOpen,
+  HardDrive,
   KeyRound,
   Laptop,
   MapPin,
+  PackageOpen,
+  Radio,
   RefreshCw,
   ScanLine,
+  ShieldCheck,
+  Siren,
   Smartphone,
   Wrench,
 } from 'lucide-react';
@@ -24,6 +32,16 @@ const QUICK = [
   { to: '/tracker', icon: MapPin, title: 'Device security', text: 'Register and protect your devices.' },
   { to: '/marketplace', icon: Wrench, title: 'Repairs', text: 'Request a quote from a technician.' },
   { to: '/license', icon: KeyRound, title: 'License', text: 'Plan, activations and renewals.' },
+  { to: '/files', icon: FolderOpen, title: 'My files', text: 'Upload, import and export files securely.' },
+  { to: '/transfers', icon: ArrowUpDown, title: 'Device transfers', text: 'Move files to or from a phone.' },
+  { to: '/library', icon: HardDrive, title: 'Firmware & drivers', text: 'Official packages and driver sources.' },
+  { to: '/library', icon: PackageOpen, title: 'App centre', text: 'Supported software and updates.' },
+  { to: '/emergency', icon: Siren, title: 'Phone not working', text: 'Emergency triage for dead or stuck phones.' },
+  { to: '/network-fix', icon: Radio, title: 'Network fix', text: 'SIM, signal, data, APN and Wi-Fi.' },
+  { to: '/backup', icon: Archive, title: 'Backup & restore', text: 'Plan, verify and restore backups.' },
+  { to: '/security', icon: ShieldCheck, title: 'File security', text: 'Scan results, hashes and access log.' },
+  { to: '/bundles', icon: PackageOpen, title: 'Recovery bundles', text: 'Download diagnostic and repair ZIPs.' },
+  { to: '/pin-recovery', icon: KeyRound, title: 'PIN recovery', text: 'Supported screen-lock recovery paths.' },
 ];
 
 export default function Dashboard() {

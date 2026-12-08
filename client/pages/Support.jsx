@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { api } from '../lib/api';
-import { api } from '../lib/api';
 import { usePageTitle } from '../lib/auth';
 import { Card, Loading, StatusBadge } from '../components/ui';
 

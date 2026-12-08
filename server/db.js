@@ -183,6 +183,206 @@ CREATE TABLE IF NOT EXISTS meta (
   key TEXT PRIMARY KEY,
   value TEXT
 );
+
+/* ---- File & Device Transfer Centre ---- */
+CREATE TABLE IF NOT EXISTS file_folders (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  name TEXT NOT NULL,
+  parent_id TEXT,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS user_files (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  folder_id TEXT,
+  name TEXT NOT NULL,
+  ext TEXT,
+  mime TEXT,
+  size_bytes INTEGER NOT NULL DEFAULT 0,
+  sha256 TEXT,
+  storage_path TEXT,
+  kind TEXT NOT NULL DEFAULT 'upload',
+  status TEXT NOT NULL DEFAULT 'ready',
+  scan_status TEXT NOT NULL DEFAULT 'pending',
+  scan_detail TEXT,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS file_download_tokens (
+  token TEXT PRIMARY KEY,
+  file_id TEXT NOT NULL,
+  user_id TEXT NOT NULL,
+  expires_at TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS file_access_logs (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  file_id TEXT,
+  action TEXT NOT NULL,
+  detail TEXT,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS file_security_scans (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  file_id TEXT NOT NULL,
+  verdict TEXT NOT NULL,
+  checks TEXT,
+  sha256 TEXT,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS file_transfers (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  device_id TEXT,
+  direction TEXT NOT NULL,
+  method TEXT NOT NULL,
+  item_count INTEGER NOT NULL DEFAULT 0,
+  total_bytes INTEGER NOT NULL DEFAULT 0,
+  consent INTEGER NOT NULL DEFAULT 0,
+  status TEXT NOT NULL DEFAULT 'awaiting_consent',
+  instructions TEXT,
+  failure_reason TEXT,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS file_transfer_history (
+  id TEXT PRIMARY KEY,
+  transfer_id TEXT NOT NULL,
+  user_id TEXT NOT NULL,
+  event TEXT NOT NULL,
+  detail TEXT,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS firmware_packages (
+  id TEXT PRIMARY KEY,
+  manufacturer TEXT NOT NULL,
+  model TEXT NOT NULL,
+  version TEXT NOT NULL,
+  region TEXT,
+  os TEXT,
+  size_bytes INTEGER,
+  compatibility TEXT,
+  source_name TEXT NOT NULL,
+  source_url TEXT NOT NULL,
+  signature_status TEXT NOT NULL DEFAULT 'not-provided',
+  status TEXT NOT NULL DEFAULT 'pending',
+  notes TEXT,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS driver_packages (
+  id TEXT PRIMARY KEY,
+  vendor TEXT NOT NULL,
+  category TEXT NOT NULL,
+  name TEXT NOT NULL,
+  version TEXT,
+  os_support TEXT,
+  source_name TEXT NOT NULL,
+  source_url TEXT NOT NULL,
+  verified INTEGER NOT NULL DEFAULT 0,
+  notes TEXT,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS software_packages (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  vendor TEXT NOT NULL,
+  platform TEXT NOT NULL,
+  category TEXT NOT NULL,
+  version TEXT,
+  file_type TEXT,
+  source_name TEXT NOT NULL,
+  source_url TEXT NOT NULL,
+  executable INTEGER NOT NULL DEFAULT 0,
+  verified INTEGER NOT NULL DEFAULT 0,
+  notes TEXT,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS backup_jobs (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  device_id TEXT,
+  scope TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'planned',
+  file_id TEXT,
+  size_bytes INTEGER NOT NULL DEFAULT 0,
+  verified INTEGER NOT NULL DEFAULT 0,
+  note TEXT,
+  created_at TEXT NOT NULL,
+  completed_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS restore_jobs (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  backup_id TEXT NOT NULL,
+  device_id TEXT,
+  status TEXT NOT NULL DEFAULT 'planned',
+  note TEXT,
+  created_at TEXT NOT NULL,
+  completed_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS diagnostic_logs (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  device_id TEXT,
+  problem_id TEXT,
+  name TEXT NOT NULL,
+  content TEXT,
+  sha256 TEXT,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS recovery_bundles (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  device_id TEXT,
+  kind TEXT NOT NULL,
+  title TEXT NOT NULL,
+  file_id TEXT,
+  size_bytes INTEGER NOT NULL DEFAULT 0,
+  sha256 TEXT,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS network_diagnostics (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  device_id TEXT,
+  issue TEXT NOT NULL,
+  answers TEXT,
+  report TEXT NOT NULL,
+  consent INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS pin_recovery_requests (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  device_id TEXT,
+  brand TEXT NOT NULL,
+  model TEXT NOT NULL,
+  method TEXT NOT NULL,
+  lock_type TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'guidance',
+  report TEXT NOT NULL,
+  technician_id TEXT,
+  note TEXT,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
 `);
 
 // Keys issued directly to a customer are kept so that customer can see their

@@ -14,6 +14,15 @@ import Marketplace from './pages/Marketplace';
 import LicensePage from './pages/LicensePage';
 import Support from './pages/Support';
 import Admin from './pages/Admin';
+import Files from './pages/Files';
+import Transfers from './pages/Transfers';
+import Library from './pages/Library';
+import Emergency from './pages/Emergency';
+import NetworkFix from './pages/NetworkFix';
+import Backup from './pages/Backup';
+import Bundles from './pages/Bundles';
+import Security from './pages/Security';
+import PinRecovery from './pages/PinRecovery';
 
 function Protected({ children, adminOnly = false }) {
   const { user, loading } = useAuth();
@@ -42,6 +51,27 @@ function NotFound() {
   );
 }
 
+const PROTECTED_ROUTES = [
+  { path: '/dashboard', element: <Dashboard /> },
+  { path: '/autofix', element: <AutoFix /> },
+  { path: '/centre/:category', element: <Centre /> },
+  { path: '/flash', element: <Flash /> },
+  { path: '/imei', element: <Imei /> },
+  { path: '/tracker', element: <Tracker /> },
+  { path: '/marketplace', element: <Marketplace /> },
+  { path: '/license', element: <LicensePage /> },
+  { path: '/support', element: <Support /> },
+  { path: '/files', element: <Files /> },
+  { path: '/transfers', element: <Transfers /> },
+  { path: '/library', element: <Library /> },
+  { path: '/emergency', element: <Emergency /> },
+  { path: '/network-fix', element: <NetworkFix /> },
+  { path: '/backup', element: <Backup /> },
+  { path: '/bundles', element: <Bundles /> },
+  { path: '/security', element: <Security /> },
+  { path: '/pin-recovery', element: <PinRecovery /> },
+];
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -50,78 +80,13 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Landing />} />
             <Route path="/activate" element={<Activate />} />
-            <Route
-              path="/dashboard"
-              element={
-                <Protected>
-                  <Dashboard />
-                </Protected>
-              }
-            />
-            <Route
-              path="/autofix"
-              element={
-                <Protected>
-                  <AutoFix />
-                </Protected>
-              }
-            />
-            <Route
-              path="/centre/:category"
-              element={
-                <Protected>
-                  <Centre />
-                </Protected>
-              }
-            />
-            <Route
-              path="/flash"
-              element={
-                <Protected>
-                  <Flash />
-                </Protected>
-              }
-            />
-            <Route
-              path="/imei"
-              element={
-                <Protected>
-                  <Imei />
-                </Protected>
-              }
-            />
-            <Route
-              path="/tracker"
-              element={
-                <Protected>
-                  <Tracker />
-                </Protected>
-              }
-            />
-            <Route
-              path="/marketplace"
-              element={
-                <Protected>
-                  <Marketplace />
-                </Protected>
-              }
-            />
-            <Route
-              path="/license"
-              element={
-                <Protected>
-                  <LicensePage />
-                </Protected>
-              }
-            />
-            <Route
-              path="/support"
-              element={
-                <Protected>
-                  <Support />
-                </Protected>
-              }
-            />
+            {PROTECTED_ROUTES.map((route) => (
+              <Route
+                key={route.path}
+                path={route.path}
+                element={<Protected>{route.element}</Protected>}
+              />
+            ))}
             <Route
               path="/admin"
               element={
